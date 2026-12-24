@@ -30,7 +30,7 @@ a{color:var(--accent)} footer{color:var(--muted);font-size:13px;margin-top:32px}
 <section class="card" aria-label="입력">
 <label for="region">이사 지역</label>
 <select id="region"></select>
-<p class="muted">GenRank는 이삿짐센터를 32개 지역에서 따로 측정합니다. 이 화면은 검증이 끝난 5개 지역(순천·창원·의정부·여수·포항)의 2026-12-20 에디션 스냅샷입니다.</p>
+<p class="muted">GenRank는 이삿짐센터를 32개 지역에서 따로 측정합니다. 이 화면은 검증이 끝난 5개 지역(순천·창원·의정부·여수·포항), 측정 주 2026-12-20(2026-52주) 데이터입니다. GenRank.com API 응답을 저장해 두고 쓰며, 새 주 측정이 나오면 수집 스크립트로 갱신합니다.</p>
 <div class="row">
 <div><label for="date">이사 날짜</label><input id="date" type="date"></div>
 <div><label for="home">집 크기</label><select id="home"><option>원룸</option><option selected>투룸·빌라</option><option>아파트</option></select></div>
@@ -61,7 +61,7 @@ a{color:var(--accent)} footer{color:var(--muted);font-size:13px;margin-top:32px}
 </section>
 
 <footer>
-출처: <a href="https://www.genrank.com/ko-kr/c/services-logistics-moving">GenRank.com 이삿짐센터</a> · 2026-12-20 에디션 스냅샷 · <span id="srclink"></span><br>
+출처: GenRank.com · <a href="https://www.genrank.com/ko-kr/c/services-logistics-moving">이삿짐센터 원본</a> · 측정 주 2026-12-20(2026-52주) · GenRank.com API 응답 저장·주간 갱신 · <span id="srclink"></span><br>
 AI 코딩 도구 Muse를 개발 보조로 사용했습니다. 만든 사람: dalreani
 </footer>
 </main>
@@ -132,7 +132,7 @@ $("png").onclick=()=>{
     x.fillText(line,64,y);y+=58;
   });
   x.font="26px sans-serif";x.fillStyle="#5b6a62";
-  x.fillText("언급 횟수는 품질 순위가 아닙니다. 출처: GenRank.com 2026-12-20 에디션",64,1290);
+  x.fillText("언급 횟수는 품질 순위가 아닙니다. 출처: GenRank.com · 측정 주 2026-12-20",64,1290);
   const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="견적-질문지-"+r.name+".png";a.click();
 };
 </script></body></html>

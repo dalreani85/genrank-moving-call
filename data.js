@@ -1,4 +1,6 @@
-// GenRank 공개 페이지 스냅샷, 2026-12-20 에디션(2026-52). 출처: GenRank.com
+// 출처: GenRank.com · 측정 주 2026-12-20(2026-52주)
+// GenRank.com API 경로: GET /api/v2/categories/services-logistics-moving/questions?language=ko,
+// GET /api/v2/questions/{slug}/results?language=ko — collect_moving.py로 수집해 저장하고 주간 갱신한다.
 // 지역 질문 "{지역} 이삿짐센터 추천해 줘", 답변 최대 24개. 언급 횟수는 품질 순위가 아님.
 const NATIONAL = [
  {name:"영구크린",rank:1},{name:"통인 익스프레스",rank:2},{name:"짐싸",rank:3},
