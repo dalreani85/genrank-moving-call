@@ -1,0 +1,138 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이사 견적 전화 전에 — 전국 1위 업체, 우리 동네에선 몇 번 나왔을까?</title>
+<meta name="description" content="GenRank 지역 데이터로 전국 1위 이사업체가 우리 동네 AI 답변에 몇 번 나왔는지 확인하고, 전화 순서 3곳과 견적 질문지를 받아 가세요.">
+<meta property="og:title" content="이사 견적 전화 전에">
+<meta property="og:description" content="전국 1위 업체가 우리 동네에선 몇 번 나왔을까? 전화 순서 3곳 + 견적 질문지">
+<style>
+:root{--ink:#1c2420;--muted:#5b6a62;--line:#dfe5e0;--accent:#14532d;--bg:#fbfbf8;--card:#fff;--warn:#8a3324}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:8px 0}
+.sub{color:var(--muted)} .kicker{color:var(--accent);font-weight:700;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:700;margin:14px 0 6px}
+select,input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button.secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.big{font-size:22px;font-weight:800}.muted{color:var(--muted);font-size:14px}
+ol.call{padding-left:22px}ol.call li{margin:12px 0}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700}
+.note{border-left:4px solid var(--warn);padding:8px 12px;background:#fdf3f1;border-radius:0 10px 10px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 4px;text-align:left}
+a{color:var(--accent)} footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<p class="kicker">이사 견적 전화 전에</p>
+<h1>전국 1위 업체,<br>우리 동네에선 몇 번 나왔을까?</h1>
+<p class="sub">AI 여섯 곳에 “○○ 이삿짐센터 추천해 줘”라고 물은 답변에서, 지역 업체 이름이 몇 번 나왔는지 셉니다. 전국에서 자주 나온 업체가 우리 동네 답변에서는 거의 안 나오는 일이 흔합니다. 전화 돌리기 전에 확인하고, 전화 순서 3곳과 질문지를 받아 가세요.</p>
+
+<section class="card" aria-label="입력">
+<label for="region">이사 지역</label>
+<select id="region"></select>
+<p class="muted">GenRank는 이삿짐센터를 32개 지역에서 따로 측정합니다. 이 화면은 검증이 끝난 5개 지역(순천·창원·의정부·여수·포항)의 2026-12-20 에디션 스냅샷입니다.</p>
+<div class="row">
+<div><label for="date">이사 날짜</label><input id="date" type="date"></div>
+<div><label for="home">집 크기</label><select id="home"><option>원룸</option><option selected>투룸·빌라</option><option>아파트</option></select></div>
+</div>
+<label for="packing">포장 방식</label>
+<select id="packing"><option selected>포장이사</option><option>반포장</option><option>일반이사</option></select>
+</section>
+
+<section class="card" id="result" aria-live="polite"></section>
+
+<section class="card">
+<h2>전화로 물을 것</h2>
+<ul id="qlist"></ul>
+<button id="png">견적 질문지 카드 PNG 받기</button>
+<button id="ics" class="secondary">이사 체크리스트 .ics 받기 (달력에 넣기)</button>
+<p class="muted">전화번호는 데이터에 없습니다. 업체명을 검색해 공식 연락처로 전화하세요. 동명 업체가 많으니 지역과 함께 검색하세요.</p>
+</section>
+
+<section class="card">
+<h2>이 숫자를 읽는 법</h2>
+<p class="note"><strong>언급 횟수는 품질 순위가 아닙니다.</strong> AI 답변이 이름을 말한 횟수일 뿐, 가격·만족도·사고 이력을 뜻하지 않습니다. 지역 답변은 최대 24개라 한두 번 차이는 우연일 수 있습니다.</p>
+<ul>
+<li>전화 순서 규칙: 업체가 아닌 항목(지도·교차로 등)을 빼고, 지역 답변 언급 횟수가 많은 순, 동점이면 GenRank 점수 순입니다.</li>
+<li>같은 업체로 보이는 이름이 갈라져 집계된 경우(예: 영구크린 / 영구이사(영구크린)) 합치지 않고 따로 보여 줍니다. 합산하면 순위가 왜곡될 수 있기 때문입니다.</li>
+<li>전국 순위는 전국 질문 8개, 지역 언급은 지역 질문 1개의 답변 기준이라 서로 다른 질문의 숫자입니다.</li>
+</ul>
+<div id="split"></div>
+</section>
+
+<footer>
+출처: <a href="https://www.genrank.com/ko-kr/c/services-logistics-moving">GenRank.com 이삿짐센터</a> · 2026-12-20 에디션 스냅샷 · <span id="srclink"></span><br>
+AI 코딩 도구 Muse를 개발 보조로 사용했습니다. 만든 사람: dalreani
+</footer>
+</main>
+<script src="data.js"></script><script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const sel=$("region");
+Object.entries(REGIONS).forEach(([k,r])=>{const o=document.createElement("option");o.value=k;o.textContent=r.name;sel.appendChild(o);});
+const params=new URLSearchParams(location.search);
+if(params.get("region")&&REGIONS[params.get("region")])sel.value=params.get("region");
+const d=new Date();d.setDate(d.getDate()+21);$("date").value=d.toISOString().slice(0,10);
+
+function current(){return REGIONS[sel.value];}
+function render(){
+  const r=current(), top=NATIONAL[0];
+  const local=nationalLocal(r,top.name,SPLIT_GROUPS);
+  const calls=callOrder(r,NON_COMPANY,3);
+  const out=filteredOut(r,NON_COMPANY);
+  const ov=overlap(r,NATIONAL,NON_COMPANY);
+  const foundHtml=local.found.length
+    ? local.found.map(e=>`<tr><td>${e.name}</td><td>${e.mentions}/24번</td><td>지역 목록 ${e.rank}번째</td></tr>`).join("")
+    : `<tr><td colspan="3">지역 목록 상위 30개 안에 없습니다.</td></tr>`;
+  $("result").innerHTML=`
+   <h2>${r.name}에서 전화하기 전에</h2>
+   <p class="big">전국 1위 ${top.name}, ${r.name} 답변에서는 ${local.found.length?local.found.map(e=>e.mentions+"/24번").join(", "):"상위 30개 밖"}</p>
+   <p class="muted">전국 질문 8개 기준 1위 업체입니다. ${r.name} 질문 답변에서는 아래처럼 나왔습니다. 이름이 갈라져 집계된 경우는 합치지 않고 따로 적었습니다.</p>
+   <table><tr><th>이름 (분리 표시)</th><th>언급</th><th>위치</th></tr>${foundHtml}</table>
+   <p>${r.name} 전화 후보 상위 5곳 중 전국 상위 5곳과 이름이 정확히 겹치는 곳은 <strong>${ov.hits.length}곳</strong>${ov.hits.length?" ("+ov.hits.join(", ")+")":""}입니다.</p>
+   <h3>전화 순서 3곳</h3>
+   <ol class="call">${calls.map(c=>`<li><strong>${c.name}</strong> <span class="badge">언급 ${c.mentions}/24</span><br><span class="muted">지역 목록 ${c.rank}번째 · GenRank 점수 ${c.score}</span></li>`).join("")}</ol>
+   <p class="muted">순서는 언급 횟수 기준 제안입니다. 잘하는 순서가 아닙니다. 세 곳 모두 같은 질문지로 견적을 받아 총액을 비교하세요.</p>
+   ${out.length?`<p class="muted">전화 대상이 아니라 뺀 항목: ${out.map(e=>e.name+" ("+e.mentions+"/24)").join(", ")}</p>`:""}`;
+  const qs=questions($("home").value,$("packing").value);
+  $("qlist").innerHTML=qs.map(q=>`<li>${q}</li>`).join("");
+  const splits=SPLIT_GROUPS.map(g=>{
+    const f=r.list.filter(x=>g.names.includes(x[0]));
+    return f.length>1?`<li>${g.label}: ${f.map(x=>x[0]+" "+x[1]+"/24").join(" · ")} (합산하지 않음)</li>`:"";
+  }).filter(Boolean).join("");
+  $("split").innerHTML=splits?`<h3>${r.name}에서 갈라져 집계된 이름</h3><ul>${splits}</ul>`:"";
+  $("srclink").innerHTML=`<a href="${r.source}">${r.name} 원본</a>`;
+}
+["region","home","packing"].forEach(id=>$(id).addEventListener("change",render));
+render();
+
+$("ics").onclick=()=>{
+  const r=current(),calls=callOrder(r,NON_COMPANY,3).map(c=>c.name);
+  const blob=new Blob([icsEvents($("date").value,r.name,calls)],{type:"text/calendar"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="이사-체크리스트.ics";a.click();
+};
+$("png").onclick=()=>{
+  const r=current(),calls=callOrder(r,NON_COMPANY,3);
+  const qs=questions($("home").value,$("packing").value);
+  const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");
+  x.fillStyle="#fbfbf8";x.fillRect(0,0,1080,1350);
+  x.fillStyle="#14532d";x.fillRect(0,0,1080,14);
+  x.fillStyle="#1c2420";x.font="bold 52px sans-serif";x.fillText("이사 견적 전화 전에",64,110);
+  x.font="34px sans-serif";x.fillStyle="#5b6a62";
+  x.fillText(r.name+" · "+$("date").value+" · "+$("home").value+" · "+$("packing").value,64,168);
+  x.fillStyle="#1c2420";x.font="bold 38px sans-serif";x.fillText("전화 순서 3곳",64,248);
+  x.font="36px sans-serif";
+  calls.forEach((e,i)=>x.fillText((i+1)+". "+e.name+"  (언급 "+e.mentions+"/24)",64,312+i*56));
+  x.font="bold 38px sans-serif";x.fillText("전화로 물을 것",64,530);
+  x.font="30px sans-serif";
+  let y=590;
+  qs.forEach(q=>{ // wrap
+    let line="□ "+q;
+    while(line.length>34){x.fillText(line.slice(0,34),64,y);line="   "+line.slice(34);y+=44;}
+    x.fillText(line,64,y);y+=58;
+  });
+  x.font="26px sans-serif";x.fillStyle="#5b6a62";
+  x.fillText("언급 횟수는 품질 순위가 아닙니다. 출처: GenRank.com 2026-12-20 에디션",64,1290);
+  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="견적-질문지-"+r.name+".png";a.click();
+};
+</script></body></html>
